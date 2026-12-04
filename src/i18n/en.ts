@@ -23,7 +23,7 @@ export const en = {
     problemTitle: 'Free lessons are everywhere. A path through them is not.',
     problemBody: 'Playlists are made for someone else. Beginners get lost, and stronger learners sit through basics they already know.',
     statsNote: 'Numbers will be replaced with sourced figures.',
-    howTitle: 'From "I want to learn C++" to a certificate',
+    howTitle: 'From “I want to learn C++” to a certificate',
     steps: [
       { title: 'Say what you want to learn', body: 'One sentence and your deadline. Sekho asks five quick questions to find your real level.' },
       { title: 'We find the minutes you need', body: 'Sekho scores thousands of videos, reads transcripts and keeps only the segments that fill your gaps.' },

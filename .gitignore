@@ -34,3 +34,4 @@ dist-ssr
 # Local Claude Code config and project-installed skills
 .claude/
 skills-lock.json
+.hallmark/

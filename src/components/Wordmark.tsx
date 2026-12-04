@@ -7,7 +7,7 @@ export function Wordmark({ to = '/' }: { to?: string }) {
         <span className="absolute inset-y-1 left-2 w-3 rounded-[2px] bg-accent" />
       </span>
       <span className="text-[1.25rem] font-bold tracking-[-0.03em] text-ink">Sekho</span>
-      <span className="font-bn text-[1rem] text-muted">শেখো</span>
+      <span className="hidden font-bn text-[1rem] text-muted sm:inline">শেখো</span>
     </Link>
   )
 }
