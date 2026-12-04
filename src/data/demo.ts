@@ -294,9 +294,7 @@ export const sdg = {
 
 export const pricing = [
   { id: 'free', name: 'Free', who: 'For every learner', price: 'BDT 0', per: 'forever', features: ['Personalised courses from YouTube', 'Quizzes after every lesson', 'Final exam', 'Certificate of completion'], cta: 'Start learning' },
-  { id: 'pro', name: 'Pro', who: 'For serious learners', price: 'BDT 199', per: 'per month, planned', features: ['Unlimited courses', 'AI tutor on every lesson', 'Verified certificate', 'Priority course builds'], cta: 'Coming soon' },
-  { id: 'campus', name: 'Campus licence', who: 'Universities and training centres', price: 'BDT 300', per: 'per student per year, planned', features: ['Cohort dashboards', 'Courses mapped to your syllabus', 'Exam reports per batch', 'Admin and teacher seats'], cta: 'Talk to us' },
-  { id: 'employer', name: 'Employer verification', who: 'Companies hiring graduates', price: 'BDT 4,999', per: 'per month, planned', features: ['Verify any Sekho certificate', 'See skills and exam breakdown', 'Find candidates by skill', 'Bulk verification'], cta: 'Talk to us' },
+  { id: 'talent', name: 'Talent Discovery', who: 'Companies hiring graduates', price: 'BDT 4,999', per: 'per month', features: ['Verify any Sekho certificate', 'See skills and exam breakdown', 'Find candidates by skill'], cta: 'Talk to us' },
 ]
 
 export const contactUrl = 'https://github.com/bhittu21/Sekho'

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Building2, BriefcaseBusiness } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness } from 'lucide-react'
 import { useLang } from '../i18n'
 import { ButtonLink, Button } from '../components/Button'
 import { CutBar } from '../components/CutBar'
@@ -176,29 +176,24 @@ export default function Landing() {
         </Reveal>
       </section>
 
-      {/* Institutions */}
+      {/* Employers: Talent Discovery */}
       <section className="container-app pb-16 lg:pb-24">
         <Reveal><h2 className="max-w-2xl text-section text-ink">{L.orgTitle}</h2></Reveal>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {[
-            { Icon: Building2, title: L.orgUni, body: L.orgUniBody },
-            { Icon: BriefcaseBusiness, title: L.orgEmp, body: L.orgEmpBody },
-          ].map(({ Icon, title, body }, i) => (
-            <Reveal key={title} delay={i * 0.08} className="h-full">
-              <Tilt className="h-full">
-                <div className="glass h-full rounded-panel p-6 sm:p-8">
-                  <span className="grid size-12 place-items-center rounded-full bg-accent-soft"><Icon aria-hidden className="size-5 text-accent" strokeWidth={1.75} /></span>
-                  <h3 className="mt-5 text-title text-ink">{title}</h3>
-                  <p className="mt-2 text-ink-2">{body}</p>
-                </div>
-              </Tilt>
-            </Reveal>
-          ))}
-        </div>
-        <ButtonLink to="/business" variant="secondary" className="mt-8">
-          {L.orgCta}
-          <ArrowRight aria-hidden className="size-4" />
-        </ButtonLink>
+        <Reveal className="mt-10">
+          <Tilt max={3}>
+            <div className="glass grid gap-6 rounded-panel p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
+              <div>
+                <span className="grid size-12 place-items-center rounded-full bg-accent-soft"><BriefcaseBusiness aria-hidden className="size-5 text-accent" strokeWidth={1.75} /></span>
+                <h3 className="mt-5 text-title text-ink">{L.orgEmp}</h3>
+                <p className="mt-2 max-w-xl text-ink-2">{L.orgEmpBody}</p>
+              </div>
+              <ButtonLink to="/business" variant="secondary">
+                {L.orgCta}
+                <ArrowRight aria-hidden className="size-4" />
+              </ButtonLink>
+            </div>
+          </Tilt>
+        </Reveal>
       </section>
 
       {/* Pricing teaser */}

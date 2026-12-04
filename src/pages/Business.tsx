@@ -15,10 +15,10 @@ export default function Business() {
     <section className="container-app py-10 lg:py-16">
       <div className="max-w-2xl">
         <h1 className="text-section text-ink">Free for learners. Paid by the people who need skilled graduates.</h1>
-        <p className="mt-4 text-lead text-ink-2">Every learner gets the full course, quizzes, exam and certificate at no cost. Pro, campus and employer plans fund it.</p>
+        <p className="mt-4 text-lead text-ink-2">Every learner gets the full course, quizzes, exam and certificate at no cost. Companies that hire through Talent Discovery fund it.</p>
       </div>
 
-      <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <ul className="mt-12 grid max-w-4xl gap-4 md:grid-cols-2">
         {pricing.map((p) => {
           const free = p.id === 'free'
           return (
@@ -28,7 +28,6 @@ export default function Business() {
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-title text-ink">{p.name}</h2>
                 {free && <Badge tone="accent">For learners</Badge>}
-                {p.id === 'pro' && <Badge>Coming soon</Badge>}
               </div>
               <p className="mt-1 text-sm text-muted">{p.who}</p>
               <p className="mt-6">
@@ -49,8 +48,6 @@ export default function Business() {
                     {p.cta}
                     <ArrowRight aria-hidden className="size-4" />
                   </ButtonLink>
-                ) : p.id === 'pro' ? (
-                  <Button variant="secondary" className="w-full" disabled>{p.cta}</Button>
                 ) : (
                   <Button variant="secondary" className="w-full" onClick={talk}>{p.cta}</Button>
                 )}
@@ -77,7 +74,7 @@ export default function Business() {
         </div>
         <div id="contact" className={`rounded-control transition-[background-color] duration-200 ${showContact ? 'glass p-5' : ''}`}>
           <h2 className="text-title text-ink">Talk to us</h2>
-          <p className="mt-2 text-ink-2">For campus licences and employer plans, reach the team through the project page.</p>
+          <p className="mt-2 text-ink-2">For Talent Discovery, reach the team through the project page.</p>
           <a href={contactUrl} target="_blank" rel="noreferrer" className="press mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] text-accent-text underline underline-offset-4 hover:text-ink">
             github.com/bhittu21/Sekho<span className="sr-only"> (opens in a new tab)</span>
           </a>
