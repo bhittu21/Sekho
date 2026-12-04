@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, Lock, Play, Sparkles } from 'lucide-react'
 import type { Lesson } from '../data/demo'
@@ -14,10 +15,18 @@ type Props = {
 
 export function Sidebar({ title, plan, completed, currentId, onSelect }: Props) {
   const reduce = useReducedMotion()
+  const navRef = useRef<HTMLElement>(null)
+  // On desktop the sidebar scrolls on its own: keep the current lesson in view.
+  useEffect(() => {
+    if (!window.matchMedia('(min-width: 1024px)').matches) return
+    const el = navRef.current?.querySelector('[aria-current="step"]')
+    const t = window.setTimeout(() => el?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }), 260)
+    return () => window.clearTimeout(t)
+  }, [currentId, plan.length, reduce])
   const weeks = [...new Set(plan.map((l) => l.week))]
   const doneCount = plan.filter((l) => completed.includes(l.id)).length
   return (
-    <nav aria-label="Course lessons" className="rounded-panel border border-rule bg-paper-2">
+    <nav ref={navRef} aria-label="Course lessons" className="rounded-panel border border-rule bg-paper-2">
       <div className="border-b border-rule p-4 sm:p-5">
         <p className="text-title font-semibold text-ink">{title}</p>
         <ProgressBar className="mt-4" value={doneCount} max={plan.length} label={`${doneCount} of ${plan.length} lessons done`} />

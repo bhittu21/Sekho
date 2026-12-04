@@ -3,13 +3,13 @@ import { Sparkles } from 'lucide-react'
 
 export function Toast({ message, onClose }: { message: string | null; onClose: () => void }) {
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4">
       <AnimatePresence>
         {message && (
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="pointer-events-auto flex max-w-md items-start gap-3 rounded-panel border border-accent/50 bg-paper-2 px-4 py-3 shadow-lift"
             role="status"

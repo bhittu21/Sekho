@@ -1,27 +1,40 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Lightbulb, MonitorPlay } from 'lucide-react'
-import { course } from '../data/demo'
+import { course, remedialAfterLessonId, remedialMessage } from '../data/demo'
 import { useProgress } from '../lib/progress'
 import { Sidebar } from '../components/Sidebar'
 import { VideoPlayer } from '../components/VideoPlayer'
 import { Button } from '../components/Button'
 import { Badge } from '../components/Badge'
 import { formatTime } from '../lib/time'
+import { QuizModal } from '../components/QuizModal'
+import { Toast } from '../components/Toast'
 
 export default function Course() {
   const navigate = useNavigate()
-  const { plan, completed, current, currentId, setCurrent, completeCurrent } = useProgress()
-  const [busy, setBusy] = useState(false)
+  const { plan, completed, current, currentId, setCurrent, completeCurrent, addRemedial, remedialAdded } = useProgress()
+  const [quizOpen, setQuizOpen] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+  const closeQuiz = useCallback(() => setQuizOpen(false), [])
   const index = plan.findIndex((l) => l.id === current.id)
   const allDone = plan.every((l) => completed.includes(l.id))
   const isDone = completed.includes(current.id)
 
   function onContinue() {
     if (allDone) return navigate('/exam')
-    setBusy(true)
+    if (!isDone && current.quiz.length > 0) return setQuizOpen(true)
     completeCurrent()
-    setBusy(false)
+  }
+
+  function onQuizFinish(wrong: number) {
+    setQuizOpen(false)
+    if (wrong > 0 && current.id === remedialAfterLessonId && !remedialAdded) {
+      addRemedial()
+      setToast(remedialMessage)
+      window.setTimeout(() => setToast(null), 6000)
+    }
+    completeCurrent()
   }
 
   return (
@@ -55,7 +68,7 @@ export default function Course() {
           </aside>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button size="lg" onClick={onContinue} disabled={busy} className="w-full sm:w-auto">
+            <Button size="lg" onClick={onContinue} className="w-full sm:w-auto">
               {allDone ? 'Take the final exam' : isDone ? 'Continue to next lesson' : 'Mark complete & continue'}
               <ArrowRight aria-hidden className="size-5" />
             </Button>
@@ -65,6 +78,8 @@ export default function Course() {
           </div>
         </article>
       </div>
+      <QuizModal lesson={quizOpen ? current : null} onClose={closeQuiz} onFinish={onQuizFinish} />
+      <Toast message={toast} onClose={() => setToast(null)} />
     </div>
   )
 }
