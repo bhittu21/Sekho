@@ -4,12 +4,15 @@ import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
 import { LangProvider } from './i18n'
+import { ProgressProvider } from './lib/progress'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
       <LangProvider>
-        <App />
+        <ProgressProvider>
+          <App />
+        </ProgressProvider>
       </LangProvider>
     </HashRouter>
   </StrictMode>,

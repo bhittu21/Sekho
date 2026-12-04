@@ -16,9 +16,9 @@ export function VideoPlayer({ lesson }: { lesson: Lesson }) {
           <p className="font-mono text-sm text-muted">{formatTime(lesson.start)}–{formatTime(lesson.end)}</p>
         </div>
         <div className="flex flex-col items-center gap-2 text-center">
-          <PlayCircle aria-hidden className="size-12 text-accent sm:size-16" strokeWidth={1.5} />
+          <PlayCircle aria-hidden className="size-10 text-accent sm:size-16" strokeWidth={1.5} />
           <p className="text-ink-2">Video placeholder</p>
-          <p className="max-w-xs text-sm text-muted">Paste a real YouTube ID for this lesson in <code className="text-ink-2">src/data/demo.ts</code></p>
+          <p className="hidden max-w-xs text-sm text-muted sm:block">Paste a real YouTube ID for this lesson in <code className="text-ink-2">src/data/demo.ts</code></p>
         </div>
         <CutBar start={lesson.start} end={lesson.end} fullMinutes={lesson.fullVideoMinutes} />
       </div>
