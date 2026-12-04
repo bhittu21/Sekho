@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom'
 import { Download, ShieldCheck } from 'lucide-react'
 import { certificate, course, exam, persona } from '../data/demo'
 import { Button } from '../components/Button'
-import { QrPlaceholder } from '../components/QrPlaceholder'
+import { QrCode } from '../components/QrCode'
+import { LogoMark } from '../components/Logo'
 
 export default function Certificate() {
   const verifyPath = `/verify/${certificate.id}`
+  const verifyUrl = `${window.location.origin}${window.location.pathname}#${verifyPath}`
   return (
     <section className="container-app py-8 lg:py-12">
       <div className="no-print flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -30,19 +32,17 @@ export default function Certificate() {
         aria-label="Certificate of completion"
       >
         <div className="flex h-2" aria-hidden="true">
-          <span className="w-1/6 bg-sheet-ink/15" />
-          <span className="w-1/3 bg-accent" />
-          <span className="flex-1 bg-sheet-ink/15" />
+          <span className="flex-1 bg-brand" />
         </div>
         <div className="p-6 sm:p-10 lg:p-14">
           <div className="flex items-start justify-between gap-4">
-            <p className="text-[1.25rem] font-bold tracking-[-0.03em]">Sekho <span className="font-bn text-base font-normal text-sheet-muted">শেখো</span></p>
+            <p className="flex items-center gap-2 font-display text-[1.375rem] font-semibold"><LogoMark className="size-7" />Sekho <span className="font-bn-display text-base text-sheet-muted">শেখো</span></p>
             <p className="text-right font-mono text-sm text-sheet-muted">{certificate.id}</p>
           </div>
 
-          <p className="mt-10 text-sheet-muted sm:mt-14">Certificate of Completion</p>
+          <p className="mt-10 font-display text-[1.375rem] text-sheet-muted sm:mt-14">Certificate of Completion</p>
           <p className="mt-6 text-sheet-muted">This certifies that</p>
-          <p className="mt-1 text-[clamp(2.25rem,6vw,4rem)] leading-tight font-bold tracking-[-0.03em]">{persona.fullName}</p>
+          <p className="mt-1 font-display text-[clamp(2.25rem,6vw,4rem)] leading-tight font-semibold tracking-[-0.015em]">{persona.fullName}</p>
           <p className="mt-3 max-w-2xl text-lg">
             has completed <strong className="font-semibold">{course.title}</strong>, a {certificate.hours}-hour personalised course, and passed the final exam with {exam.score}%.
           </p>
@@ -60,7 +60,10 @@ export default function Certificate() {
                 <div><dt className="text-sheet-muted">Verify at</dt><dd className="font-mono break-all">#{verifyPath}</dd></div>
               </dl>
             </div>
-            <QrPlaceholder className="w-28 text-sheet-muted sm:w-32" />
+            <figure className="flex flex-col items-start gap-1 sm:items-end">
+              <QrCode value={verifyUrl} label={`QR code linking to the verification page for ${certificate.id}`} className="w-28 text-sheet-ink sm:w-32" />
+              <figcaption className="text-xs text-sheet-muted">Scan to verify</figcaption>
+            </figure>
           </div>
           <p className="mt-8 text-sm text-sheet-muted">{certificate.note}</p>
         </div>
