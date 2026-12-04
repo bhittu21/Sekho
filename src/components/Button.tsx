@@ -1,19 +1,21 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'glass-dark' | 'cream'
 type Size = 'md' | 'lg'
 
 const base =
-  'press inline-flex items-center justify-center gap-2 rounded-control font-semibold select-none whitespace-nowrap disabled:opacity-50'
+  'press btn-shine inline-flex items-center justify-center gap-2 rounded-full font-semibold select-none whitespace-nowrap hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0'
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand text-accent-ink shadow-soft hover:shadow-lift hover:brightness-110',
-  secondary: 'border border-muted/45 bg-paper-2 text-ink hover:border-ink-2 hover:bg-paper',
-  ghost: 'text-ink-2 hover:text-ink hover:bg-paper-3/70',
+  primary: 'btn-primary bg-brand text-accent-ink hover:brightness-110',
+  secondary: 'glass text-ink hover:border-accent/40',
+  ghost: 'text-ink-2 hover:text-ink hover:bg-paper-2/60',
+  'glass-dark': 'glass-dark on-brand text-on-brand hover:border-on-brand/50',
+  cream: 'btn-primary on-brand bg-paper-2 text-ink hover:bg-sheet',
 }
 const sizes: Record<Size, string> = {
-  md: 'min-h-11 px-4 text-[0.9375rem]',
-  lg: 'min-h-12 px-6 text-base',
+  md: 'min-h-11 px-5 text-[0.9375rem]',
+  lg: 'min-h-13 px-7 text-base',
 }
 
 type Common = { variant?: Variant; size?: Size; className?: string; children: ReactNode }
