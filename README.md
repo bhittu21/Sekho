@@ -12,7 +12,7 @@ Built for **Aethermind 2026 National Innovation Challenge** (BUCC), track 2.6 Ed
 
 YouTube already has a free lesson for every topic and level, but playlists are made for someone else. Beginners get lost and stronger learners sit through basics. Sekho fixes the order and the fit: it finds your real level, keeps only the minutes of each video you need, sequences them across channels, checks you with quizzes, adapts when you struggle, and proves the result with an exam and a certificate employers can verify.
 
-The interface makes that idea visible: every lesson is drawn as the **kept slice of its full video** (the "cut bar"), with timestamps.
+The interface makes that idea visible: every lesson is drawn as the **kept slice of its full video** (the "cut bar"), with timestamps. The look is warm cream paper with navy ink and one muted blue, and the logo is an open book with a bookmark (see `DESIGN.md` and `docs/brand/`).
 
 ## The demo flow (every screen is clickable)
 
@@ -52,7 +52,8 @@ Mobile (375px): ![Mobile landing](docs/screenshots/mobile-landing.png) ![Mobile 
 - [React Router](https://reactrouter.com) with `HashRouter` for static hosting
 - [lucide-react](https://lucide.dev) icons
 - [framer-motion](https://motion.dev) animation (respects `prefers-reduced-motion`)
-- Fonts bundled from npm via [Fontsource](https://fontsource.org): Rethink Sans, JetBrains Mono, Noto Sans Bengali (no font CDN)
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT): draws the certificate QR code locally in the browser
+- Fonts bundled from npm via [Fontsource](https://fontsource.org): Newsreader, Figtree, JetBrains Mono, Noto Sans Bengali, Noto Serif Bengali (no font CDN)
 
 Outside resources at runtime: **YouTube iframe embeds (`youtube-nocookie.com`) only.**
 
@@ -64,9 +65,10 @@ This prototype was designed and built with AI assistance. Every tool used:
 - **Claude Code** (Anthropic): wrote the code, ran the build, git commits.
 - **hallmark** skill (`nutlope/hallmark`): lead design process, the three visual directions, `sloplint` design audit run on every route.
 - **frontend-design** skill (`anthropics/skills`): component-level polish guidance.
+- **ui-ux-pro-max** skill (`nextlevelbuilder/ui-ux-pro-max-skill`): colour and typography direction for the warm neutral + muted blue redesign, and its pre-delivery UX checklist.
 - **Playwright / Puppeteer** (headless Chromium via `puppeteer-core`): screenshot review of every screen at 320 to 1440px in English and Bangla. The Playwright MCP server was planned but not installed, because the `claude` CLI was not on the PATH; the same review ran through `puppeteer-core` scripts instead.
 
-No image or video on the site is AI-generated. All learner data, stats and results are demo placeholders, not real people or real figures.
+No image or video on the site is AI-generated. The logo is a hand-built SVG. The learner Rafi, his answers, progress and exam result are a fictional demo persona. The statistics are real and cited below.
 
 ## Project structure
 
@@ -81,15 +83,15 @@ DESIGN.md           # chosen design tokens: colour, type, spacing, motion
 CLAUDE.md           # project rules and competition constraints
 ```
 
-## Things to fill in before submitting
+## Sources for every number on the site
 
-All in `src/data/demo.ts`:
+| Figure | Source |
+|---|---|
+| 13.5% of university graduates unemployed; 885,000 unemployed graduates | BBS Labour Force Survey 2024, reported by CPD: https://cpd.org.bd/employment-growth-remains-stalled-as-opportunities-fail-to-expand/ |
+| 3.13% completion; 52% of registrants never open the course | Reich and Ruipérez-Valiente, "The MOOC Pivot", *Science* 363 (2019), HarvardX and MITx on edX, 2017–18: https://doi.org/10.1126/science.aav7958 |
+| 49.8M YouTube users in Bangladesh; 82.8M internet users | DataReportal, Digital 2026: Bangladesh: https://datareportal.com/reports/digital-2026-bangladesh |
 
-- `videoId: 'REPLACE_ME'` on each of the 13 lessons (12 + the catch-up). Also set `start`/`end` in seconds and `fullVideoMinutes` to match the real video.
-- `{CHANNEL_1}` … `{CHANNEL_9}`, `{CHANNEL_REMEDIAL}`: channel names.
-- `stats`: `{GRAD_UNEMPLOYMENT}`, `{COMPLETION_RATE}`, `{HOURS_LOST}` and their `{SOURCE}`.
-- `sdg.measures`: `{COMPLETION_TARGET}`, `{AVG_SCORE}`, `{VERIFIED_COUNT}`.
-- `pricing`: `{PRICE}`, `{CAMPUS_PRICE}`, `{EMPLOYER_PRICE}`; and `contactEmail`.
+The 13 course clips are real public YouTube videos (Programming with Mosh, Bro Code, freeCodeCamp.org, Tech With Tim, The Cherno, CodeBeauty, Caleb Curry, Neso Academy, Apna College, and Anisul Islam for the Bangla catch-up). Start and end times follow each video's own chapter markers. Prices on `/business` are planned prices, labelled as such. The course-building counters on `/building` are a labelled prototype simulation.
 
 ## Run locally
 
