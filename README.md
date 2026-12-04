@@ -100,15 +100,6 @@ npm run build    # type-checks and builds to dist/
 npm run preview  # serves the production build
 ```
 
-## Deploy on Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import the GitHub repo `bhittu21/Sekho`.
-2. Framework preset: **Vite**.
-3. Build command: `npm run build`. Output directory: `dist`. Install command: `npm install` (default).
-4. No environment variables are needed. Click **Deploy**.
-
-Because the app uses `HashRouter`, deep links such as `/#/verify/SHK-2026-C0471` work on any static host without rewrite rules.
-
 ## License
 
 [MIT](LICENSE)
