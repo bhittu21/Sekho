@@ -17,7 +17,7 @@ export function VideoPlayer({ lesson }: { lesson: Lesson }) {
   }, [])
   const src = `https://www.youtube-nocookie.com/embed/${lesson.videoId}?start=${lesson.start}&end=${lesson.end}&rel=0&modestbranding=1`
   return (
-    <div className={`relative aspect-video w-full overflow-hidden rounded-panel border border-rule bg-paper-3 ${focused ? 'outline-2 outline-offset-2 outline-accent' : ''}`}>
+    <div className={`relative aspect-video w-full overflow-hidden rounded-panel border border-paper-2 bg-paper-3 shadow-lift ${focused ? 'outline-2 outline-offset-2 outline-accent' : ''}`}>
       {!loaded && <Skeleton className="absolute inset-0 rounded-none" />}
       <iframe
         key={lesson.id}

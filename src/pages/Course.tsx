@@ -59,7 +59,7 @@ export default function Course() {
             </span>
           </p>
 
-          <aside className="mt-6 flex gap-3 rounded-panel border border-rule bg-paper-2 p-4 sm:p-5" aria-label="Why this video">
+          <aside className="mt-6 glass flex gap-3 rounded-panel p-4 sm:p-5" aria-label="Why this video">
             <Lightbulb aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-text" />
             <div>
               <h2 className="text-base font-semibold tracking-normal text-ink">Why this video</h2>

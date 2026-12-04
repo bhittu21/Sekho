@@ -11,7 +11,7 @@ export function Toast({ message, onClose }: { message: string | null; onClose: (
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-auto flex max-w-md items-start gap-3 rounded-panel border border-accent/50 bg-paper-2 px-4 py-3 shadow-lift"
+            className="pointer-events-auto flex max-w-md items-start gap-3 rounded-panel glass-strong border-accent/40 px-4 py-3"
             role="status"
           >
             <Sparkles aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-text" />

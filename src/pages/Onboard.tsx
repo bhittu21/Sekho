@@ -19,7 +19,7 @@ function Bubble({ m }: { m: Msg }) {
       transition={{ duration: 0.2, ease }}
       className={`flex ${user ? 'justify-end' : 'justify-start'}`}
     >
-      <p className={`max-w-[85%] rounded-panel px-4 py-2.5 ${user ? 'rounded-br-[4px] bg-brand text-accent-ink' : 'rounded-bl-[4px] border border-rule bg-paper-2 text-ink'}`}>
+      <p className={`max-w-[85%] rounded-panel px-4 py-2.5 ${user ? 'rounded-br-[4px] bg-brand text-accent-ink' : 'glass rounded-bl-[4px] text-ink'}`}>
         {m.text}
       </p>
     </motion.li>
@@ -29,7 +29,7 @@ function Bubble({ m }: { m: Msg }) {
 function Typing() {
   return (
     <li className="flex" aria-label="Sekho is typing">
-      <span className="flex gap-1 rounded-panel rounded-bl-[4px] border border-rule bg-paper-2 px-4 py-3.5">
+      <span className="flex gap-1 glass rounded-panel rounded-bl-[4px] px-4 py-3.5">
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
@@ -100,7 +100,7 @@ export default function Onboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease }}
-            className="mt-4 rounded-panel border border-rule bg-paper-2 p-4 sm:p-6"
+            className="glass mt-4 rounded-panel p-4 sm:p-6"
           >
             <div className="flex items-center justify-between gap-3 text-sm text-muted">
               <span>Question {step + 1} of {qs.length}</span>
@@ -118,7 +118,7 @@ export default function Onboard() {
                 <button
                   key={o}
                   onClick={() => answer(i)}
-                  className={`press min-h-12 rounded-control border px-4 py-2.5 text-left text-ink hover:border-ink-2 hover:bg-paper-3 border-rule`}
+                  className={`press min-h-12 rounded-control border px-4 py-2.5 text-left text-ink border-paper-2 bg-paper-2/60 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-paper-2 hover:shadow-soft`}
                 >
                   {o}
                 </button>
@@ -133,7 +133,7 @@ export default function Onboard() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.24, ease }}
-            className="mt-4 rounded-panel border border-accent/50 bg-paper-2 p-5 sm:p-7"
+            className="glass-strong mt-4 rounded-panel border-accent/40 p-5 sm:p-7"
           >
             <p className="text-sm text-muted">Your learning profile</p>
             <h2 className="mt-1 text-section text-ink">{p.level}</h2>
@@ -164,9 +164,9 @@ export default function Onboard() {
       </AnimatePresence>
 
       {!started && (
-        <div className="mt-6 flex items-center gap-2 rounded-panel border border-rule bg-paper-2 p-2">
+        <div className="mt-6 flex items-center gap-2 glass rounded-full p-2 pl-3">
           <label htmlFor="goal" className="sr-only">What do you want to learn?</label>
-          <input id="goal" readOnly value={onboarding.userOpening} className="min-h-11 min-w-0 flex-1 rounded-control border border-muted bg-paper-3 px-3 text-ink focus-visible:outline-2 focus-visible:outline-ink" />
+          <input id="goal" readOnly value={onboarding.userOpening} className="min-h-11 min-w-0 flex-1 rounded-full border border-muted bg-paper-2/70 px-4 text-ink focus-visible:outline-2 focus-visible:outline-ink" />
           <Button onClick={start} aria-label="Send">
             <Send aria-hidden className="size-4" />
             <span className="hidden sm:inline">Send</span>

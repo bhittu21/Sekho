@@ -44,7 +44,7 @@ export default function Dashboard() {
                     const done = completed.includes(l.id)
                     const today = l.id === current.id && !done
                     return (
-                      <li key={l.id} className={`relative flex items-center justify-between gap-3 rounded-control px-3 py-2.5 ${today ? 'bg-paper-2 ring-1 ring-accent/60' : ''}`}>
+                      <li key={l.id} className={`relative flex items-center justify-between gap-3 rounded-control px-3 py-2.5 ${today ? 'glass ring-1 ring-accent/50' : ''}`}>
                         <span className={`absolute -left-[31px] grid size-5 place-items-center rounded-full ${done ? 'bg-done text-accent-ink' : today ? 'bg-accent text-accent-ink' : 'border border-rule bg-paper text-muted'}`}>
                           {done ? <Check aria-hidden className="size-3" /> : today ? <Play aria-hidden className="size-2.5 fill-current" /> : <Lock aria-hidden className="size-2.5" />}
                         </span>

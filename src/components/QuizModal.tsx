@@ -63,7 +63,7 @@ export function QuizModal({ lesson, onClose, onFinish }: Props) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="quiz-title"
-            className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-panel border border-rule bg-paper-2 p-5 shadow-lift sm:rounded-panel sm:p-7"
+            className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-panel glass-strong p-5 sm:rounded-panel sm:p-7"
             initial={{ y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 16, opacity: 0 }}

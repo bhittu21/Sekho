@@ -16,7 +16,7 @@ export default function Certificate() {
           <p className="mt-2 text-ink-2">Download it, or share the verification link with employers.</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link to={verifyPath} className="press inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 whitespace-nowrap text-ink-2 hover:bg-paper-2 hover:text-ink">
+          <Link to={verifyPath} className="press inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 whitespace-nowrap text-ink-2 rounded-full hover:bg-paper-2/70 hover:text-ink">
             <ShieldCheck aria-hidden className="size-4" />
             Public verification page
           </Link>

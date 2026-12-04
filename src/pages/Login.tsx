@@ -9,7 +9,7 @@ export default function Login() {
   const l = lessons[5]
   return (
     <section className="container-app grid min-h-[calc(100dvh-8rem)] place-items-center py-12">
-      <div className="w-full max-w-sm">
+      <div className="glass-strong w-full max-w-md rounded-[28px] p-6 sm:p-10">
         <CutBar start={l.start} end={l.end} fullMinutes={l.fullVideoMinutes} className="mb-8" />
         <h1 className="text-section text-ink">Start your free course</h1>
         <p className="mt-3 text-ink-2">Sign in to save your plan, quizzes and certificate.</p>

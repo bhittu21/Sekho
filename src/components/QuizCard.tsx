@@ -28,7 +28,7 @@ export function QuizCard({ q, index, total, onAnswered, locked = false }: Props)
         {q.options.map((opt, i) => {
           const isChoice = choice === i
           const isAnswer = i === q.answer
-          let state = 'border-rule hover:border-ink-2 hover:bg-paper-3'
+          let state = 'border-paper-2 bg-paper-2/60 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-paper-2 hover:shadow-soft'
           if (answered && isAnswer) state = 'border-done bg-done/10'
           else if (answered && isChoice) state = 'border-error bg-error/10'
           else if (answered) state = 'border-rule opacity-60'

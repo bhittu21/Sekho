@@ -3,6 +3,7 @@ import { ArrowRight, Check, Info } from 'lucide-react'
 import { certificate, contactUrl, pricing } from '../data/demo'
 import { Button, ButtonLink } from '../components/Button'
 import { Badge } from '../components/Badge'
+import { Tilt } from '../components/fx/Tilt'
 
 export default function Business() {
   const [showContact, setShowContact] = useState(false)
@@ -21,7 +22,9 @@ export default function Business() {
         {pricing.map((p) => {
           const free = p.id === 'free'
           return (
-            <li key={p.id} className={`flex flex-col rounded-panel border p-5 sm:p-6 ${free ? 'border-accent/70 bg-paper-2' : 'border-rule'}`}>
+            <li key={p.id}>
+              <Tilt className="h-full" max={4}>
+              <div className={`glass flex h-full flex-col rounded-panel p-5 sm:p-6 ${free ? 'border-accent/60 ring-1 ring-accent/30' : ''}`}>
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-title text-ink">{p.name}</h2>
                 {free && <Badge tone="accent">For learners</Badge>}
@@ -52,12 +55,14 @@ export default function Business() {
                   <Button variant="secondary" className="w-full" onClick={talk}>{p.cta}</Button>
                 )}
               </div>
+              </div>
+              </Tilt>
             </li>
           )
         })}
       </ul>
 
-      <div className="mt-8 flex gap-3 rounded-panel border border-rule bg-paper-2 p-4 sm:p-5">
+      <div className="mt-8 glass flex gap-3 rounded-panel p-4 sm:p-5">
         <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-text" />
         <p className="text-ink-2">
           <strong className="font-semibold text-ink">About certificates.</strong> {certificate.note} They show that a learner finished a course and passed its exam, with the full breakdown public on the verification page.
@@ -70,7 +75,7 @@ export default function Business() {
           <p className="mt-2 text-ink-2">Every Sekho certificate has a public page with the exam breakdown and skills covered.</p>
           <ButtonLink to={`/verify/${certificate.id}`} variant="secondary" className="mt-5">Verify {certificate.id}</ButtonLink>
         </div>
-        <div id="contact" className={`rounded-control transition-[background-color] duration-200 ${showContact ? 'bg-paper-2 p-5' : ''}`}>
+        <div id="contact" className={`rounded-control transition-[background-color] duration-200 ${showContact ? 'glass p-5' : ''}`}>
           <h2 className="text-title text-ink">Talk to us</h2>
           <p className="mt-2 text-ink-2">For campus licences and employer plans, reach the team through the project page.</p>
           <a href={contactUrl} target="_blank" rel="noreferrer" className="press mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] text-accent-text underline underline-offset-4 hover:text-ink">

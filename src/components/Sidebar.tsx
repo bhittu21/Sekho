@@ -32,7 +32,7 @@ export function Sidebar({ title, plan, completed, currentId, onSelect }: Props) 
   const weeks = [...new Set(plan.map((l) => l.week))]
   const doneCount = plan.filter((l) => completed.includes(l.id)).length
   return (
-    <nav ref={navRef} aria-label="Course lessons" className="rounded-panel border border-rule bg-paper-2">
+    <nav ref={navRef} aria-label="Course lessons" className="glass rounded-panel">
       <div className="border-b border-rule p-4 sm:p-5">
         <p className="text-title font-semibold text-ink">{title}</p>
         <ProgressBar className="mt-4" value={doneCount} max={plan.length} label={`${doneCount} of ${plan.length} lessons done`} />
@@ -59,7 +59,7 @@ export function Sidebar({ title, plan, completed, currentId, onSelect }: Props) 
                         onClick={() => !locked && onSelect(l.id)}
                         disabled={locked}
                         aria-current={current ? 'step' : undefined}
-                        className={`press group flex w-full items-start gap-3 rounded-control px-2 py-2.5 text-left disabled:cursor-default ${current ? 'bg-paper-3' : 'hover:bg-paper-3/60'} ${l.remedial ? 'ring-1 ring-accent/60' : ''}`}
+                        className={`press group flex w-full items-start gap-3 rounded-control px-2 py-2.5 text-left disabled:cursor-default ${current ? 'bg-paper-2 shadow-soft ring-1 ring-accent/30' : 'hover:bg-paper-2/70'} ${l.remedial ? 'ring-1 ring-accent/60' : ''}`}
                       >
                         <span className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-full ${done ? 'bg-done/15 text-done' : current ? 'bg-accent text-accent-ink' : 'bg-paper-3 text-muted'}`}>
                           {done ? <Check aria-label="Completed" className="size-3.5" /> : current ? <Play aria-label="Current lesson" className="size-3 fill-current" /> : <Lock aria-label="Locked" className="size-3" />}

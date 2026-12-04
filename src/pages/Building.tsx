@@ -64,7 +64,7 @@ export default function Building() {
         <span className="num">{Math.round(progress * 100)}%</span>
       </p>
 
-      <ol className="mt-8 divide-y divide-rule rounded-panel border border-rule bg-paper-2">
+      <ol className="mt-8 divide-y divide-rule glass rounded-panel">
         {pipeline.map((s, i) => {
           const done = i < current
           const active = i === current
