@@ -10,10 +10,8 @@ import Exam from './pages/Exam'
 import Certificate from './pages/Certificate'
 import Verify from './pages/Verify'
 import Business from './pages/Business'
+import NotFound from './pages/NotFound'
 
-function Soon() {
-  return <div className="container-app py-24"><h1 className="text-section">Coming next</h1></div>
-}
 
 export default function App() {
   return (
@@ -29,7 +27,7 @@ export default function App() {
         <Route path="certificate" element={<Certificate />} />
         <Route path="verify/:id" element={<Verify />} />
         <Route path="business" element={<Business />} />
-        <Route path="*" element={<Soon />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

@@ -30,7 +30,7 @@ export default function Dashboard() {
         </ButtonLink>
       </div>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
         {/* Day-by-day plan */}
         <section aria-labelledby="plan-h" className="order-2 lg:order-1">
           <h2 id="plan-h" className="text-title text-ink">Your day-by-day plan</h2>
@@ -38,7 +38,7 @@ export default function Dashboard() {
           <ol className="mt-5 grid gap-6">
             {weeks.map((w) => (
               <li key={w}>
-                <h3 className="mb-2 text-sm font-medium tracking-normal text-muted">Week {w}</h3>
+                <h3 className="mb-2 text-sm tracking-normal text-muted">Week {w}</h3>
                 <ol className="relative grid gap-1 border-l border-rule pl-5">
                   {plan.filter((l) => l.week === w).map((l) => {
                     const done = completed.includes(l.id)
