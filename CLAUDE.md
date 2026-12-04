@@ -66,7 +66,7 @@ Never hard-code content inside components. Read it from `demo.ts`.
 | `/exam` | Final exam | 5 MCQ + 1 short answer + 1 coding task → grading animation → 84%, pass mark 70% |
 | `/certificate` | Certificate | Name, course, date, ID `SHK-2026-C0471`, QR, print/download |
 | `/verify/:id` | Public verification | Shows the certificate is valid + skills covered |
-| `/business` | For institutions | Free / Pro / Campus licence / Employer verification |
+| `/business` | For employers | Free / Talent Discovery |
 
 ### The engine we show (proves "not a basic AI wrapper")
 Map skill gaps → search YouTube → score videos (views, like ratio, captions, recency, length) → read transcripts → pick the exact minutes needed → sequence across channels → generate quizzes → adapt after each quiz → cache courses by (topic, level, goal) so one build serves many learners.
@@ -90,9 +90,7 @@ Map skill gaps → search YouTube → score videos (views, like ratio, captions,
 
 ## Business model (for /business page and copy)
 - **Free** for learners: personalised courses, quizzes, certificate of completion.
-- **Pro** (BDT {PRICE}/month): unlimited courses, AI tutor, verified certificate.
-- **Campus licence**: universities/training centres, per student per year, with cohort dashboards.
-- **Employer verification**: companies verify certificates and find skilled candidates.
+- **Talent Discovery** (BDT 4,999/month): companies hiring graduates verify any Sekho certificate, see the skills and exam breakdown, and find candidates by skill.
 - Certificates are "of completion", not accredited qualifications. Say so clearly.
 
 ## Out of scope for Round 1
