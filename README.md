@@ -12,7 +12,7 @@ Built for **Aethermind 2026 National Innovation Challenge** (BUCC), track 2.6 Ed
 
 YouTube already has a free lesson for every topic and level, but playlists are made for someone else. Beginners get lost and stronger learners sit through basics. Sekho fixes the order and the fit: it finds your real level, keeps only the minutes of each video you need, sequences them across channels, checks you with quizzes, adapts when you struggle, and proves the result with an exam and a certificate employers can verify.
 
-The interface makes that idea visible: every lesson is drawn as the **kept slice of its full video** (the "cut bar"), with timestamps. The look is warm cream paper with navy ink and one muted blue, and the logo is an open book with a bookmark (see `DESIGN.md` and `docs/brand/`).
+The interface makes that idea visible: every lesson is drawn as the **kept slice of its full video** (the "cut bar"), with timestamps. The look is warm cream paper with navy ink and one muted blue under a slow moving aurora, with liquid glass cards, a floating glass navbar, a moving navy mesh gradient in the hero and gradients that animate with scroll. The logo is an open book with a bookmark (see `DESIGN.md` and `docs/brand/`). Visual inspiration came from browsing freefrontend.com and a CodePen collection of gradient and glass effects; no code was copied from them, and every effect is written in this repo with CSS and framer-motion.
 
 ## The demo flow (every screen is clickable)
 

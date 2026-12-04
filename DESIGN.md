@@ -1,6 +1,6 @@
-# Sekho design system: Study Desk
+# Sekho design system: Study Desk, liquid glass
 
-Warm neutral paper with navy ink and one muted blue. A calm, serious reading space without harsh glare. Tokens live in `src/index.css` (`@theme`); follow them on every screen.
+Warm neutral paper with navy ink and one muted blue, under a slow moving aurora, with liquid glass surfaces. Tokens live in `src/index.css` (`@theme`); follow them on every screen.
 
 ## The idea
 
@@ -28,7 +28,25 @@ A study desk where scattered videos become one open book. The logo is an open bo
 ### Gradients (one hue family, never purple)
 
 - `--gradient-brand`: navy to muted blue at 135deg, with a soft radial sheen (`.bg-brand`). Reserved for the hero panel, the SDG panel, primary buttons, progress fills and the logo, so it stays a signal.
-- `--gradient-wash`: cream to sand, top to bottom (`.bg-wash`). Alternating page bands.
+- Every `.bg-brand` gradient pans as it scrolls through the viewport (CSS scroll-driven animation, `animation-timeline: view()`); browsers without it show the static gradient.
+- **Aurora ground** (`AmbientBackground`): a fixed cream, peach and pale blue base with four blurred colour pools that drift on their own and slide with scroll. No page has a plain white background.
+- **Hero mesh** (`MeshGradient`): a navy base with blue, sky, teal and amber pools that drift and swing, scale and rotate with scroll. The headline is a cream to sky to amber gradient that pans with scroll (`.text-gradient`).
+
+## Liquid glass
+
+| Class | Use |
+|---|---|
+| `.glass` | Cards and panels: 66–82% cream fill, 18px blur with saturation, bright top edge, soft navy drop |
+| `.glass-strong` | The navbar once scrolled, modals, toasts, the sticky exam bar: 88–94% fill |
+| `.glass-dark` | Glass on navy (hero panel, SDG rows, secondary hero button): navy-tinted fill so cream text keeps AA |
+
+Every glass surface carries a cursor spotlight: `useCursorLight` writes the pointer position to `--mx`/`--my` on `:root`, and each glass `::before` draws a soft radial light there. The navbar is a floating glass pill that firms up on scroll.
+
+## Interaction
+
+- Buttons are glossy pills: lift 2px on hover, a light sweep crosses them (`.btn-shine`), press scales to 0.97. Variants: primary (navy gradient), secondary (glass), cream (on navy), glass-dark, ghost.
+- `Tilt` leans cards toward a mouse pointer (landing stats, steps, institutions, hero panel, pricing). `Reveal` fades and lifts sections in on scroll.
+- Quiz and exam options lift and glow on hover.
 
 ## Type
 
@@ -59,7 +77,7 @@ Sizes: `text-display` clamp(2.375rem to 4.75rem), `text-section` clamp(1.875rem 
 
 - Animate `transform`, `opacity`, colour and shadow only. Never `transition: all`.
 - Press: `scale(0.97)`. Primary hover: slight brightness lift and a deeper shadow. Focus: 2px muted-blue outline, offset 2px, instant (cream outline inside navy panels).
-- `prefers-reduced-motion: reduce` makes every animation an instant state change; confetti is skipped.
+- `prefers-reduced-motion: reduce` makes every animation an instant state change: the aurora and mesh stop drifting and stop following scroll, tilt, reveal, spotlight and shine are off, and confetti is skipped.
 - Confetti only on passing the exam.
 
 ## Components
