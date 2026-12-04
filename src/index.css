@@ -1,1 +1,129 @@
+/* Hallmark · shape: product flow, one screen per step · genre: modern-minimal · theme: custom · job: sign up · idea: "every lesson is the kept slice of a longer YouTube video" · vibe: "precise video-edit timeline, engine visible"
+ * paper: oklch(26% 0.022 235) · accent: oklch(68% 0.2 35) · display: Rethink Sans · body: Rethink Sans · hero: headline beside a stack of video bars whose kept minutes slide into one course · nav: wordmark, language toggle, one action · footer: single line · imagery: the product built · signature: the cut bar
+ * axes: dark/grotesk-sans/warm · posture: dark ground, one tomato signal · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the cut bar repeats on every screen so the idea runs the whole app */
+/* waive 63: the footer line "Round 1 static prototype · Aethermind 2026 · Edtech" is the client's exact required wording */
 @import "tailwindcss";
+@import "@fontsource-variable/rethink-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/noto-sans-bengali";
+
+@theme {
+  --color-*: initial;
+  --color-paper: oklch(26% 0.022 235);
+  --color-paper-2: oklch(31% 0.024 235);
+  --color-paper-3: oklch(21% 0.02 235);
+  --color-ink: oklch(95% 0.008 140);
+  --color-ink-2: oklch(86% 0.012 220);
+  --color-muted: oklch(74% 0.018 225);
+  --color-rule: oklch(40% 0.022 230);
+  --color-accent: oklch(68% 0.2 35);
+  --color-accent-hover: oklch(73% 0.19 38);
+  --color-accent-ink: oklch(19% 0.02 235);
+  --color-accent-text: oklch(76% 0.15 40);
+  --color-done: oklch(76% 0.08 155);
+  --color-error: oklch(72% 0.15 12);
+  --color-sheet: oklch(97% 0.005 140);
+  --color-sheet-ink: oklch(22% 0.02 235);
+  --color-sheet-muted: oklch(45% 0.02 235);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-display: "Rethink Sans Variable", "Noto Sans Bengali Variable", ui-sans-serif, sans-serif;
+  --font-body: "Rethink Sans Variable", "Noto Sans Bengali Variable", ui-sans-serif, sans-serif;
+  --font-bn: "Noto Sans Bengali Variable", "Rethink Sans Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --text-display: clamp(2.25rem, 4.2vw + 1rem, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-section: clamp(1.75rem, 2vw + 1rem, 2.75rem);
+  --text-section--line-height: 1.1;
+  --text-title: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-lead: clamp(1.125rem, 0.3vw + 1.05rem, 1.25rem);
+  --text-lead--line-height: 1.5;
+
+  --radius-control: 8px;
+  --radius-panel: 12px;
+
+  --shadow-lift: 0 24px 60px -20px oklch(10% 0.02 235 / 0.7);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+}
+
+:root {
+  --dur-micro: 150ms;
+  --dur-short: 200ms;
+  --dur-route: 240ms;
+}
+
+@layer base {
+  html, body { overflow-x: clip; }
+  html { scrollbar-color: var(--color-rule) var(--color-paper); scroll-padding-top: 5rem; }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-accent);
+  }
+  html[lang="bn"] body { font-family: var(--font-bn); }
+  ::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-synthesis: none;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  html[lang="bn"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
+  p { text-wrap: pretty; }
+  code, pre, kbd { font-family: var(--font-mono); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .container-app { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
+  @media (min-width: 640px) { .container-app { padding-inline: 24px; } }
+  @media (min-width: 1024px) { .container-app { padding-inline: 48px; } }
+
+  /* Shared interaction feel: transform + colour only, 150ms */
+  .press {
+    transition-property: transform, background-color, border-color, color, opacity;
+    transition-duration: var(--dur-micro);
+    transition-timing-function: var(--ease-out);
+  }
+  .press:active:not(:disabled) { transform: scale(0.97); }
+
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html, body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-sheet { box-shadow: none !important; margin: 0 !important; max-width: none !important; }
+  @page { size: A4 landscape; margin: 12mm; }
+}
