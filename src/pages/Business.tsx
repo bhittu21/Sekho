@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, Check, Info } from 'lucide-react'
-import { certificate, contactEmail, pricing } from '../data/demo'
+import { certificate, contactUrl, pricing } from '../data/demo'
 import { Button, ButtonLink } from '../components/Button'
 import { Badge } from '../components/Badge'
 
@@ -29,7 +29,7 @@ export default function Business() {
               </div>
               <p className="mt-1 text-sm text-muted">{p.who}</p>
               <p className="mt-6">
-                <span className="num block font-mono text-[1.5rem] leading-tight font-semibold break-all text-ink">{p.price}</span>
+                <span className="num block font-display text-[1.875rem] leading-tight font-semibold break-words text-ink">{p.price}</span>
                 <span className="mt-1 block text-sm text-muted">{p.per}</span>
               </p>
               <ul className="mt-6 grid flex-1 content-start gap-2.5">
@@ -72,8 +72,10 @@ export default function Business() {
         </div>
         <div id="contact" className={`rounded-control transition-[background-color] duration-200 ${showContact ? 'bg-paper-2 p-5' : ''}`}>
           <h2 className="text-title text-ink">Talk to us</h2>
-          <p className="mt-2 text-ink-2">For campus licences and employer plans, email the team at</p>
-          <p className="mt-2 font-mono text-ink">{contactEmail}</p>
+          <p className="mt-2 text-ink-2">For campus licences and employer plans, reach the team through the project page.</p>
+          <a href={contactUrl} target="_blank" rel="noreferrer" className="press mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-[4px] text-accent-text underline underline-offset-4 hover:text-ink">
+            github.com/bhittu21/Sekho<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </section>

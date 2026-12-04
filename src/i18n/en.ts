@@ -22,7 +22,7 @@ export const en = {
     heroDemoCaption: 'Rafi\'s C++ course: 12 clips cut from 9 channels',
     problemTitle: 'Free lessons are everywhere. A path through them is not.',
     problemBody: 'Playlists are made for someone else. Beginners get lost, and stronger learners sit through basics they already know.',
-    statsNote: 'Numbers will be replaced with sourced figures.',
+    statsNote: 'Each number links to its source.',
     howTitle: 'From “I want to learn C++” to a certificate',
     steps: [
       { title: 'Say what you want to learn', body: 'One sentence and your deadline. Sekho asks five quick questions to find your real level.' },
@@ -32,7 +32,7 @@ export const en = {
     ],
     sdgTitle: 'Built for SDG 4.4: skills for decent work',
     sdgBody: 'Bangladesh has graduates and it has jobs. What sits between them is a skills mismatch. Sekho measures what changes.',
-    sdgMeasureNote: 'Targets we will report on',
+    sdgMeasureNote: 'The gap, in numbers',
     orgTitle: 'For universities and employers',
     orgUni: 'Universities',
     orgUniBody: 'Give every student a course matched to their level, mapped to your syllabus, with cohort dashboards.',
