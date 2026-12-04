@@ -1,53 +1,69 @@
-/* Hallmark · shape: product flow, one screen per step · genre: modern-minimal · theme: custom · job: sign up · idea: "every lesson is the kept slice of a longer YouTube video" · vibe: "precise video-edit timeline, engine visible"
- * paper: oklch(26% 0.022 235) · accent: oklch(68% 0.2 35) · display: Rethink Sans · body: Rethink Sans · hero: headline beside a stack of video bars whose kept minutes slide into one course · nav: wordmark, language toggle, one action · footer: single line · imagery: the product built · signature: the cut bar
- * axes: dark/grotesk-sans/warm · posture: dark ground, one tomato signal · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the cut bar repeats on every screen so the idea runs the whole app */
+/* Hallmark · shape: product flow, one screen per step · genre: editorial · theme: custom · job: sign up · idea: "a calm study desk where scattered videos become one open book" · vibe: "warm paper, navy ink, quiet confidence"
+ * paper: oklch(97.2% 0.012 85) · accent: oklch(44% 0.09 262) · display: Newsreader · body: Figtree · hero: headline beside a navy panel where the kept minutes of real lessons line up into one course · nav: book mark wordmark, language toggle, one action · footer: single line · imagery: the product built · signature: the cut bar on a navy study panel
+ * axes: light/roman-serif/cool · posture: warm neutral ground, one muted blue, navy gradient panels · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the navy gradient is reserved for the hero panel, primary buttons, progress and the logo so it stays a signal */
+/* waive 37: five families by role only: Newsreader and Figtree carry Latin, Noto Serif and Noto Sans Bengali carry বাংলা in the same two voices, JetBrains Mono sets C++ code and timestamps */
 /* waive 63: the footer line "Round 1 static prototype · Aethermind 2026 · Edtech" is the client's exact required wording */
 @import "tailwindcss";
-@import "@fontsource-variable/rethink-sans";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/figtree";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/noto-sans-bengali";
+@import "@fontsource-variable/noto-serif-bengali";
 
 @theme {
   --color-*: initial;
-  --color-paper: oklch(26% 0.022 235);
-  --color-paper-2: oklch(31% 0.024 235);
-  --color-paper-3: oklch(21% 0.02 235);
-  --color-ink: oklch(95% 0.008 140);
-  --color-ink-2: oklch(86% 0.012 220);
-  --color-muted: oklch(74% 0.018 225);
-  --color-rule: oklch(40% 0.022 230);
-  --color-accent: oklch(68% 0.2 35);
-  --color-accent-hover: oklch(73% 0.19 38);
-  --color-accent-ink: oklch(19% 0.02 235);
-  --color-accent-text: oklch(76% 0.15 40);
-  --color-done: oklch(76% 0.08 155);
-  --color-error: oklch(72% 0.15 12);
-  --color-sheet: oklch(97% 0.005 140);
-  --color-sheet-ink: oklch(22% 0.02 235);
-  --color-sheet-muted: oklch(45% 0.02 235);
+  /* Warm neutral surfaces */
+  --color-paper: oklch(97.2% 0.012 85);      /* cream page */
+  --color-paper-2: oklch(99.3% 0.005 85);    /* cards */
+  --color-paper-3: oklch(92.8% 0.022 82);    /* sand: tracks, insets, washes */
+  /* Navy and slate ink */
+  --color-ink: oklch(27.5% 0.05 262);        /* navy */
+  --color-ink-2: oklch(40% 0.04 258);        /* slate */
+  --color-muted: oklch(51% 0.03 255);        /* captions, field borders (AA on cream) */
+  --color-rule: oklch(89% 0.02 80);          /* hairlines */
+  /* One muted blue */
+  --color-accent: oklch(44% 0.09 262);
+  --color-accent-hover: oklch(38% 0.085 262);
+  --color-accent-ink: oklch(99% 0.004 85);   /* text on accent and on navy panels */
+  --color-accent-text: oklch(44% 0.09 262);
+  --color-accent-soft: oklch(93.5% 0.025 258);
+  /* On navy gradient panels */
+  --color-on-brand: oklch(97% 0.01 85);
+  --color-on-brand-muted: oklch(85% 0.03 255);
+  --color-brand-track: oklch(36% 0.05 262);
+  /* Status */
+  --color-done: oklch(47% 0.08 155);
+  --color-error: oklch(48% 0.14 28);
+  --color-warm: oklch(66% 0.12 65);          /* bookmark, streak: decorative only */
+  /* Certificate sheet */
+  --color-sheet: oklch(99.6% 0.004 85);
+  --color-sheet-ink: oklch(27.5% 0.05 262);
+  --color-sheet-muted: oklch(47% 0.03 255);
   --color-transparent: transparent;
   --color-current: currentColor;
 
   --font-*: initial;
-  --font-display: "Rethink Sans Variable", "Noto Sans Bengali Variable", ui-sans-serif, sans-serif;
-  --font-body: "Rethink Sans Variable", "Noto Sans Bengali Variable", ui-sans-serif, sans-serif;
-  --font-bn: "Noto Sans Bengali Variable", "Rethink Sans Variable", ui-sans-serif, sans-serif;
+  --font-display: "Newsreader Variable", "Noto Serif Bengali Variable", ui-serif, Georgia, serif;
+  --font-body: "Figtree Variable", "Noto Sans Bengali Variable", ui-sans-serif, sans-serif;
+  --font-bn: "Noto Sans Bengali Variable", "Figtree Variable", ui-sans-serif, sans-serif;
+  --font-bn-display: "Noto Serif Bengali Variable", "Newsreader Variable", ui-serif, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --text-display: clamp(2.25rem, 4.2vw + 1rem, 4.5rem);
+  --text-display: clamp(2.375rem, 4.4vw + 1rem, 4.75rem);
   --text-display--line-height: 1.04;
-  --text-section: clamp(1.75rem, 2vw + 1rem, 2.75rem);
+  --text-section: clamp(1.875rem, 2.1vw + 1rem, 3rem);
   --text-section--line-height: 1.1;
   --text-title: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem);
   --text-title--line-height: 1.25;
-  --text-lead: clamp(1.125rem, 0.3vw + 1.05rem, 1.25rem);
-  --text-lead--line-height: 1.5;
+  --text-lead: clamp(1.125rem, 0.3vw + 1.05rem, 1.3125rem);
+  --text-lead--line-height: 1.55;
 
-  --radius-control: 8px;
-  --radius-panel: 12px;
+  --radius-control: 10px;
+  --radius-panel: 16px;
 
-  --shadow-lift: 0 24px 60px -20px oklch(10% 0.02 235 / 0.7);
+  --shadow-soft: 0 1px 2px oklch(27.5% 0.05 262 / 0.06), 0 6px 20px -8px oklch(27.5% 0.05 262 / 0.14);
+  --shadow-lift: 0 2px 4px oklch(27.5% 0.05 262 / 0.06), 0 24px 48px -16px oklch(27.5% 0.05 262 / 0.28);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-shimmer: shimmer 1.4s linear infinite;
@@ -62,6 +78,10 @@
   --dur-micro: 150ms;
   --dur-short: 200ms;
   --dur-route: 240ms;
+  /* Navy to muted blue: one hue family, never purple */
+  --gradient-brand: linear-gradient(135deg, oklch(27.5% 0.05 262) 0%, oklch(38% 0.08 262) 55%, oklch(47% 0.09 258) 100%);
+  --gradient-wash: linear-gradient(180deg, oklch(97.2% 0.012 85) 0%, oklch(94.5% 0.02 80) 100%);
+  --gradient-sheen: radial-gradient(120% 80% at 100% 0%, oklch(60% 0.08 255 / 0.35) 0%, transparent 60%);
 }
 
 @layer base {
@@ -73,23 +93,24 @@
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     caret-color: var(--color-accent);
   }
   html[lang="bn"] body { font-family: var(--font-bn); }
-  ::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); color: var(--color-ink); }
-  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  ::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     font-synthesis: none;
+    font-optical-sizing: auto;
     overflow-wrap: break-word;
     min-width: 0;
     text-wrap: balance;
   }
-  html[lang="bn"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
+  html[lang="bn"] :is(h1, h2, h3) { font-family: var(--font-bn-display); letter-spacing: 0; line-height: 1.3; }
   p { text-wrap: pretty; }
   code, pre, kbd { font-family: var(--font-mono); }
   button { cursor: pointer; }
@@ -101,15 +122,19 @@
   @media (min-width: 640px) { .container-app { padding-inline: 24px; } }
   @media (min-width: 1024px) { .container-app { padding-inline: 48px; } }
 
-  /* Shared interaction feel: transform + colour only, 150ms */
+  .bg-brand { background-color: var(--color-ink); background-image: var(--gradient-sheen), var(--gradient-brand); }
+  .bg-wash { background-image: var(--gradient-wash); }
+  .on-brand :focus-visible, .on-brand:focus-visible { outline-color: var(--color-on-brand); }
+
+  /* Shared interaction feel: transform, colour and shadow only */
   .press {
-    transition-property: transform, background-color, border-color, color, opacity;
+    transition-property: transform, background-color, border-color, color, opacity, box-shadow, filter;
     transition-duration: var(--dur-micro);
     transition-timing-function: var(--ease-out);
   }
   .press:active:not(:disabled) { transform: scale(0.97); }
 
-  .num { font-variant-numeric: tabular-nums; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,7 +147,7 @@
 }
 
 @media print {
-  html, body { background: white !important; }
+  html, body { background: var(--color-sheet) !important; }
   .no-print { display: none !important; }
   .print-sheet { box-shadow: none !important; margin: 0 !important; max-width: none !important; }
   @page { size: A4 landscape; margin: 12mm; }

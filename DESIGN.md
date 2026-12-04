@@ -1,53 +1,52 @@
-# Sekho design system: Cut List
+# Sekho design system: Study Desk
 
-> Chosen direction **A, Cut List** (Dec 4, 2026). Follow this on every screen. Tokens live in `src/index.css` (`@theme` block); components read them through Tailwind utilities (`bg-paper`, `text-ink`, `border-rule`, `font-display`…). No literal colour or font-family outside that block.
+Warm neutral paper with navy ink and one muted blue. A calm, serious reading space without harsh glare. Tokens live in `src/index.css` (`@theme`); follow them on every screen.
 
 ## The idea
 
-Sekho cuts the exact minutes you need out of long YouTube videos and puts them in order. So the interface borrows from a video edit timeline: every lesson is drawn as **the kept slice of its full video**, with timestamps in mono. That one device (the *cut bar*) is the signature and appears on the landing hero, the building pipeline, the course sidebar and the player.
-
-Mood: precise and technical, the engine is visible. Calm graphite ground, chalk text, one tomato cut-marker accent.
+A study desk where scattered videos become one open book. The logo is an open book with a warm bookmark. The signature element is the **cut bar**: each lesson drawn as the kept slice of its full YouTube video, shown on a navy study panel on the landing page and in the course sidebar.
 
 ## Colour (OKLCH)
 
 | Token | Value | Use |
 |---|---|---|
-| `paper` | `oklch(26% 0.022 235)` | Page ground (graphite blue) |
-| `paper-2` | `oklch(31% 0.024 235)` | Raised panels, cards, sidebar |
-| `paper-3` | `oklch(21% 0.02 235)` | Insets, tracks, the uncut part of a video bar |
-| `ink` | `oklch(95% 0.008 140)` | Main text (chalk), focus ring |
-| `ink-2` | `oklch(86% 0.012 220)` | Secondary text |
-| `muted` | `oklch(74% 0.018 225)` | Captions, meta (AA on paper and paper-2) |
-| `rule` | `oklch(40% 0.022 230)` | Hairlines, borders |
-| `accent` | `oklch(68% 0.2 35)` | Tomato cut marker: primary button, kept segment, playhead |
-| `accent-ink` | `oklch(19% 0.02 235)` | Text on accent |
-| `accent-text` | `oklch(76% 0.15 40)` | Tomato used as text on the dark ground |
-| `done` | `oklch(76% 0.08 155)` | Completed lessons, correct answers, passing |
-| `error` | `oklch(72% 0.15 12)` | Wrong answers, failed checks |
-| `sheet` / `sheet-ink` | `oklch(97% 0.005 140)` / `oklch(22% 0.02 235)` | Light certificate surface and print |
+| `paper` | `oklch(97.2% 0.012 85)` | Page ground, soft cream |
+| `paper-2` | `oklch(99.3% 0.005 85)` | Cards, inputs |
+| `paper-3` | `oklch(92.8% 0.022 82)` | Sand: tracks, insets, hover fills |
+| `ink` | `oklch(27.5% 0.05 262)` | Navy: headings and body text |
+| `ink-2` | `oklch(40% 0.04 258)` | Slate: secondary text |
+| `muted` | `oklch(51% 0.03 255)` | Captions, field borders (AA on cream) |
+| `rule` | `oklch(89% 0.02 80)` | Hairlines |
+| `accent` | `oklch(44% 0.09 262)` | The one muted blue: links, current state, focus ring |
+| `accent-soft` | `oklch(93.5% 0.025 258)` | Icon tiles, selection, streak card |
+| `on-brand`, `on-brand-muted` | `oklch(97% 0.01 85)`, `oklch(85% 0.03 255)` | Text on navy panels |
+| `done` | `oklch(47% 0.08 155)` | Completed, passed |
+| `error` | `oklch(48% 0.14 28)` | Wrong answer, invalid ID |
+| `warm` | `oklch(66% 0.12 65)` | Bookmark and streak flame only, never text |
+| `sheet` | `oklch(99.6% 0.004 85)` | Certificate paper |
 
-Rules: one accent. Tomato means "the part we kept / the thing to do next". Never a gradient between hues. Contrast checked to WCAG AA (body text ≥ 4.5:1, large ≥ 3:1).
+### Gradients (one hue family, never purple)
+
+- `--gradient-brand`: navy to muted blue at 135deg, with a soft radial sheen (`.bg-brand`). Reserved for the hero panel, the SDG panel, primary buttons, progress fills and the logo, so it stays a signal.
+- `--gradient-wash`: cream to sand, top to bottom (`.bg-wash`). Alternating page bands.
 
 ## Type
 
-- **Display + UI:** Rethink Sans Variable (bundled via `@fontsource-variable`, no CDN). Headings weight 700, tracking −0.025em, one colour (ink).
-- **Timestamps and code only:** JetBrains Mono Variable. Never for labels.
-- **বাংলা:** Noto Sans Bengali Variable, used automatically when the language is Bangla.
-
-| Step | Size | Use |
+| Role | Face | Notes |
 |---|---|---|
-| `display` | `clamp(2.25rem, 4.2vw + 1rem, 4.5rem)` / 1.02 | Landing hero only |
-| `section` | `clamp(1.75rem, 2vw + 1rem, 2.75rem)` / 1.1 | Page and section heads |
-| `title` | `1.25rem–1.5rem` / 1.25 | Card titles, lesson title |
-| `lead` | `1.125rem–1.25rem` / 1.5 | Hero sentence, intros |
-| `body` | `1rem` / 1.55 | Everything else (never below 16px for reading text) |
-| `small` | `0.875rem` | Captions, meta, labels (sentence case, never tracked capitals) |
+| Display and headings | Newsreader (variable serif) | Weight 600, letter-spacing -0.015em |
+| Body and UI | Figtree (variable sans) | 16px minimum, line-height 1.6 |
+| Bangla body | Noto Sans Bengali | Switched on with `html[lang="bn"]` |
+| Bangla headings | Noto Serif Bengali | Same serif voice as Newsreader |
+| Code and timestamps | JetBrains Mono | C++ snippets, `3:01–13:56` |
+
+Sizes: `text-display` clamp(2.375rem to 4.75rem), `text-section` clamp(1.875rem to 3rem), `text-title` clamp(1.25rem to 1.5rem), `text-lead` clamp(1.125rem to 1.3125rem). All fonts are bundled from npm with Fontsource; no font CDN.
 
 ## Space, radius, shadow
 
-- Spacing scale (px): 4, 8, 12, 16, 24, 40, 64, 96. Mobile gutter 16px, tablet 24px, desktop 48px. Container max 1200px, centred.
-- Radius: controls 8px (`rounded-control`), panels and cards 12px (`rounded-panel`), badges and pills full.
-- Shadows: none on the dark ground; elevation is a lighter surface (`paper-2`) plus a `rule` hairline. Modals get `shadow-lift` (a soft dark drop) only.
+- Spacing scale (px): 4, 8, 12, 16, 24, 40, 64, 96. Gutters 16px mobile, 24px tablet, 48px desktop. Container max 1200px, centred.
+- Radius: controls 10px (`rounded-control`), panels and cards 16px (`rounded-panel`), pills full.
+- Shadows are navy-tinted and soft: `shadow-soft` on cards, `shadow-lift` on the navy panels, modals and the certificate.
 
 ## Motion
 
@@ -55,19 +54,21 @@ Rules: one accent. Tomato means "the part we kept / the thing to do next". Never
 |---|---|---|
 | `dur-micro` | 150ms | Hover, press, colour changes |
 | `dur-short` | 200ms | Toasts, quiz feedback, list inserts |
-| `dur-route` | 240ms | Route transitions (fade + 8px rise) |
+| `dur-route` | 240ms | Route transitions (fade + small rise) |
 | `ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Default |
 
-- Animate `transform` and `opacity` only. Never `transition: all`.
-- Press: `scale(0.97)`. Hover: surface lightens one step. Focus: 2px chalk outline, offset 2px, instant.
-- `prefers-reduced-motion: reduce` turns every animation into an instant state change (pipeline counters jump to their final value, confetti is skipped).
+- Animate `transform`, `opacity`, colour and shadow only. Never `transition: all`.
+- Press: `scale(0.97)`. Primary hover: slight brightness lift and a deeper shadow. Focus: 2px muted-blue outline, offset 2px, instant (cream outline inside navy panels).
+- `prefers-reduced-motion: reduce` makes every animation an instant state change; confetti is skipped.
 - Confetti only on passing the exam.
 
 ## Components
 
-Button (primary tomato / secondary outline / ghost), Card, Badge, ProgressBar, CutBar (signature), QuizCard, VideoPlayer (YouTube-nocookie embed, styled placeholder when `videoId === "REPLACE_ME"`), Sidebar, Navbar (wordmark, EN/বাংলা toggle, one action), Footer, Toast, Skeleton.
+Logo (`LogoMark`, `Wordmark`), Button (primary navy gradient / secondary outline / ghost), Card, Badge, ProgressBar, CutBar (signature, with an `onDark` variant), QuizCard, QuizModal, VideoPlayer (youtube-nocookie embed with start and end), Sidebar, Navbar (wordmark, EN/বাংলা toggle, one action), Footer, Toast, Skeleton, QrCode (drawn locally from the verify URL).
+
+Brand files: `public/favicon.svg` and `docs/brand/` (logo for light and dark backgrounds, the mark alone, and an app icon).
 
 ## Copy rules
 
-- One primary action per screen. Sentence case everywhere. No eyebrows, no tracked capitals, no emoji icons.
-- No invented facts: numbers, prices and sources are `{PLACEHOLDER}` values in `src/data/demo.ts`.
+- One primary action per screen. Sentence case. No eyebrows, no tracked capitals, no emoji icons.
+- No invented facts. Every statistic on the site links to its source (`stats` and `sdg.facts` in `src/data/demo.ts`). Prices are labelled "planned". The learner Rafi and his results are a fictional demo persona.
