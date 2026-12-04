@@ -35,11 +35,11 @@ export default function Dashboard() {
         <section aria-labelledby="plan-h" className="order-2 lg:order-1">
           <h2 id="plan-h" className="text-title text-ink">Your day-by-day plan</h2>
           <p className="mt-1 text-sm text-muted">{persona.minutesPerDay} minutes a day, {course.totalWeeks} weeks</p>
-          <ol className="mt-5 grid gap-6">
+          <ol className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-6">
             {weeks.map((w) => (
               <li key={w}>
                 <h3 className="mb-2 text-sm tracking-normal text-muted">Week {w}</h3>
-                <ol className="relative grid gap-1 border-l border-rule pl-5">
+                <ol className="relative grid grid-cols-[minmax(0,1fr)] gap-1 border-l border-rule pl-5">
                   {plan.filter((l) => l.week === w).map((l) => {
                     const done = completed.includes(l.id)
                     const today = l.id === current.id && !done
@@ -70,7 +70,7 @@ export default function Dashboard() {
         <div className="order-1 grid content-start gap-6 lg:order-2">
           {/* Streak */}
           <Card className="flex items-center gap-4 p-5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent/15">
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent-soft">
               <Flame aria-hidden className="size-6 text-accent-text" />
             </span>
             <div>

@@ -20,7 +20,7 @@ export function ProgressBar({ value, max = 100, label, tone = 'accent', showValu
         className="h-2 overflow-hidden rounded-full bg-paper-3"
       >
         <motion.div
-          className={`h-full origin-left rounded-full ${tone === 'done' ? 'bg-done' : 'bg-accent'}`}
+          className={`h-full origin-left rounded-full ${tone === 'done' ? 'bg-done' : 'bg-brand'}`}
           initial={reduce ? false : { scaleX: 0 }}
           animate={{ scaleX: pct / 100 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}

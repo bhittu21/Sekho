@@ -51,7 +51,7 @@ export default function Building() {
         {lessons.map((l, i) => (
           <span key={l.id} className="relative h-full overflow-hidden rounded-[3px] bg-paper-3" style={{ flexGrow: l.segmentMinutes }}>
             <motion.span
-              className="absolute inset-0 origin-left bg-accent"
+              className="absolute inset-0 origin-left bg-brand"
               initial={false}
               animate={{ scaleX: i < filled ? 1 : 0 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}

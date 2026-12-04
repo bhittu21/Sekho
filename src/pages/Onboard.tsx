@@ -19,7 +19,7 @@ function Bubble({ m }: { m: Msg }) {
       transition={{ duration: 0.2, ease }}
       className={`flex ${user ? 'justify-end' : 'justify-start'}`}
     >
-      <p className={`max-w-[85%] rounded-panel px-4 py-2.5 ${user ? 'rounded-br-[4px] bg-ink-2 text-paper' : 'rounded-bl-[4px] border border-rule bg-paper-2 text-ink'}`}>
+      <p className={`max-w-[85%] rounded-panel px-4 py-2.5 ${user ? 'rounded-br-[4px] bg-brand text-accent-ink' : 'rounded-bl-[4px] border border-rule bg-paper-2 text-ink'}`}>
         {m.text}
       </p>
     </motion.li>

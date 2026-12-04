@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
-const tones = ['bg-accent', 'bg-done', 'bg-ink', 'bg-accent-text', 'bg-ink-2']
+const tones = ['bg-accent', 'bg-done', 'bg-ink', 'bg-warm', 'bg-accent-soft']
 
 /** Used only when the exam is passed. Skipped entirely for reduced motion. */
 export function Confetti({ count = 70 }: { count?: number }) {

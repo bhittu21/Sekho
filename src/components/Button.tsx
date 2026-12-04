@@ -7,9 +7,9 @@ type Size = 'md' | 'lg'
 const base =
   'press inline-flex items-center justify-center gap-2 rounded-control font-semibold select-none whitespace-nowrap disabled:opacity-50'
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-ink hover:bg-accent-hover',
-  secondary: 'border border-rule text-ink hover:border-ink-2 hover:bg-paper-2',
-  ghost: 'text-ink-2 hover:text-ink hover:bg-paper-2',
+  primary: 'bg-brand text-accent-ink shadow-soft hover:shadow-lift hover:brightness-110',
+  secondary: 'border border-muted/45 bg-paper-2 text-ink hover:border-ink-2 hover:bg-paper',
+  ghost: 'text-ink-2 hover:text-ink hover:bg-paper-3/70',
 }
 const sizes: Record<Size, string> = {
   md: 'min-h-11 px-4 text-[0.9375rem]',

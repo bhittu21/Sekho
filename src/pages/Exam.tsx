@@ -62,7 +62,7 @@ function Result() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div>
           <Badge tone="done">Passed, pass mark {exam.passMark}%</Badge>
-          <p className="num mt-4 font-mono text-[clamp(5rem,16vw,8.5rem)] leading-none font-semibold tracking-[-0.04em] text-ink">{n}%</p>
+          <p className="num mt-4 font-display text-[clamp(5rem,16vw,8.5rem)] leading-none font-semibold tracking-[-0.03em] text-ink">{n}%</p>
           <h1 className="mt-4 text-section text-ink">You passed {course.title}</h1>
           <p className="mt-2 text-ink-2">Your certificate of completion is ready.</p>
           <ButtonLink to="/certificate" size="lg" className="mt-8 w-full sm:w-auto">
@@ -160,7 +160,7 @@ export default function Exam() {
                         {q.options.map((o, i) => {
                           const checked = mcq[q.id] === i
                           return (
-                            <label key={o} className={`press flex min-h-12 cursor-pointer items-center gap-3 rounded-control border px-4 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${checked ? 'border-accent bg-accent/10' : 'border-rule hover:border-ink-2 hover:bg-paper-3'}`}>
+                            <label key={o} className={`press flex min-h-12 cursor-pointer items-center gap-3 rounded-control border px-4 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${checked ? 'border-accent bg-accent/10' : 'border-rule hover:border-ink-2 hover:bg-paper-3'}`}>
                               <input type="radio" name={q.id} checked={checked} onChange={() => setMcq((m) => ({ ...m, [q.id]: i }))} className="size-4 accent-accent" />
                               <span className={`text-ink ${/[;(<]/.test(o) ? 'font-mono text-[0.9375rem]' : ''}`}>{o}</span>
                             </label>
@@ -175,11 +175,11 @@ export default function Exam() {
 
             <h2 className="mt-12 text-title text-ink">Part 2: Short answer</h2>
             <label htmlFor="short" className="mt-3 block text-ink-2">{exam.shortAnswer.question}</label>
-            <textarea id="short" rows={4} value={short} onChange={(e) => setShort(e.target.value)} className="mt-3 w-full rounded-control border border-muted bg-paper-2 p-3 text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink" placeholder="Write 2 or 3 sentences" />
+            <textarea id="short" rows={4} value={short} onChange={(e) => setShort(e.target.value)} className="mt-3 w-full rounded-control border border-muted bg-paper-2 p-3 text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-accent" placeholder="Write 2 or 3 sentences" />
 
             <h2 className="mt-12 text-title text-ink">Part 3: Coding task</h2>
             <label htmlFor="code" className="mt-3 block text-ink-2">{exam.coding.question}</label>
-            <textarea id="code" rows={9} spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} className="mt-3 w-full rounded-control border border-muted bg-paper-3 p-3 font-mono text-[0.875rem] leading-relaxed text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink" placeholder="int sumArray(const int* arr, int n) {&#10;  // your code&#10;}" />
+            <textarea id="code" rows={9} spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} className="mt-3 w-full rounded-control border border-muted bg-paper-3 p-3 font-mono text-[0.875rem] leading-relaxed text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-accent" placeholder="int sumArray(const int* arr, int n) {&#10;  // your code&#10;}" />
 
             <div className="sticky bottom-0 -mx-4 mt-10 border-t border-rule bg-paper/95 px-4 py-4 backdrop-blur-sm sm:mx-0 sm:rounded-panel sm:border sm:px-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
