@@ -198,7 +198,7 @@ export const pipeline = [
 ]
 
 export const dashboard = {
-  weeklyMinutes: [55, 62, 48, 60, 0, 0], // per week, current is week 3
+  weeklyMinutes: [55, 62, 48, 0, 0, 0], // average minutes a day per week; current is week 3
   currentWeek: 3,
   skills: [
     { name: 'Basics', value: 86 },
