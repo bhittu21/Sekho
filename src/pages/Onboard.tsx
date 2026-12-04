@@ -164,9 +164,9 @@ export default function Onboard() {
       </AnimatePresence>
 
       {!started && (
-        <div className="mt-6 flex items-center gap-2 rounded-panel border border-rule bg-paper-2 p-2 pl-4">
+        <div className="mt-6 flex items-center gap-2 rounded-panel border border-rule bg-paper-2 p-2">
           <label htmlFor="goal" className="sr-only">What do you want to learn?</label>
-          <input id="goal" readOnly value={onboarding.userOpening} className="min-w-0 flex-1 bg-transparent text-ink outline-none" />
+          <input id="goal" readOnly value={onboarding.userOpening} className="min-h-11 min-w-0 flex-1 rounded-control border border-muted bg-paper-3 px-3 text-ink focus-visible:outline-2 focus-visible:outline-ink" />
           <Button onClick={start} aria-label="Send">
             <Send aria-hidden className="size-4" />
             <span className="hidden sm:inline">Send</span>

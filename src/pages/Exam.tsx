@@ -88,7 +88,7 @@ function Result() {
                 <li key={r.label} className="flex gap-3">
                   {r.good ? <Check aria-label="Strength" className="mt-0.5 size-5 shrink-0 text-done" /> : <CircleAlert aria-label="To improve" className="mt-0.5 size-5 shrink-0 text-accent-text" />}
                   <div>
-                    <p className="font-medium text-ink">{r.label}</p>
+                    <p className="text-ink">{r.label}</p>
                     <p className="text-ink-2">{r.note}</p>
                   </div>
                 </li>
@@ -175,11 +175,11 @@ export default function Exam() {
 
             <h2 className="mt-12 text-title text-ink">Part 2: Short answer</h2>
             <label htmlFor="short" className="mt-3 block text-ink-2">{exam.shortAnswer.question}</label>
-            <textarea id="short" rows={4} value={short} onChange={(e) => setShort(e.target.value)} className="mt-3 w-full rounded-control border border-rule bg-paper-2 p-3 text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink" placeholder="Write 2 or 3 sentences" />
+            <textarea id="short" rows={4} value={short} onChange={(e) => setShort(e.target.value)} className="mt-3 w-full rounded-control border border-muted bg-paper-2 p-3 text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink" placeholder="Write 2 or 3 sentences" />
 
             <h2 className="mt-12 text-title text-ink">Part 3: Coding task</h2>
             <label htmlFor="code" className="mt-3 block text-ink-2">{exam.coding.question}</label>
-            <textarea id="code" rows={9} spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} className="mt-3 w-full rounded-control border border-rule bg-paper-3 p-3 font-mono text-[0.875rem] leading-relaxed text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink" placeholder="int sumArray(const int* arr, int n) {&#10;  // your code&#10;}" />
+            <textarea id="code" rows={9} spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} className="mt-3 w-full rounded-control border border-muted bg-paper-3 p-3 font-mono text-[0.875rem] leading-relaxed text-ink placeholder:text-muted focus:border-ink-2 focus:outline-none focus-visible:outline-2 focus-visible:outline-ink" placeholder="int sumArray(const int* arr, int n) {&#10;  // your code&#10;}" />
 
             <div className="sticky bottom-0 -mx-4 mt-10 border-t border-rule bg-paper/95 px-4 py-4 backdrop-blur-sm sm:mx-0 sm:rounded-panel sm:border sm:px-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

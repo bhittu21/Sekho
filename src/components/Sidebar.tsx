@@ -34,7 +34,7 @@ export function Sidebar({ title, plan, completed, currentId, onSelect }: Props) 
       <div className="p-2 sm:p-3">
         {weeks.map((w) => (
           <section key={w} className="mb-2 last:mb-0" aria-labelledby={`week-${w}`}>
-            <h2 id={`week-${w}`} className="px-2 pt-2 pb-1 text-sm font-medium tracking-normal text-muted">Week {w}</h2>
+            <h2 id={`week-${w}`} className="px-2 pt-2 pb-1 text-sm tracking-normal text-muted">Week {w}</h2>
             <ul>
               <AnimatePresence initial={false}>
                 {plan.filter((l) => l.week === w).map((l) => {
