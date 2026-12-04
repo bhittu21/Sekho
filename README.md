@@ -30,7 +30,7 @@ Demo learner: **Rafi**, 2nd-year EEE student in Dhaka, learning C++ for an inter
 | `/#/exam` | 5 MCQ + short answer + coding task, grading animation, 84% result |
 | `/#/certificate` | Printable certificate of completion |
 | `/#/verify/SHK-2026-C0471` | Public verification page |
-| `/#/business` | Free, Pro, Campus licence, Employer verification |
+| `/#/business` | Free for learners, Talent Discovery for companies |
 
 Tip: progress is saved in `localStorage`. To replay the demo from the start, clear site data or run `localStorage.clear()` in the browser console.
 
