@@ -45,7 +45,7 @@ Every glass surface carries a cursor spotlight: `useCursorLight` writes the poin
 ## Interaction
 
 - Buttons are glossy pills: lift 2px on hover, a light sweep crosses them (`.btn-shine`), press scales to 0.97. Variants: primary (navy gradient), secondary (glass), cream (on navy), glass-dark, ghost.
-- `Tilt` leans cards toward a mouse pointer (landing stats, steps, institutions, hero panel, pricing). `Reveal` fades and lifts sections in on scroll.
+- `Tilt` leans cards toward a mouse pointer (landing stats, steps, Talent Discovery card, hero panel, pricing). `Reveal` fades and lifts sections in on scroll.
 - Quiz and exam options lift and glow on hover.
 
 ## Type
@@ -89,4 +89,4 @@ Brand files: `public/favicon.svg` and `docs/brand/` (logo for light and dark bac
 ## Copy rules
 
 - One primary action per screen. Sentence case. No eyebrows, no tracked capitals, no emoji icons.
-- No invented facts. Every statistic on the site links to its source (`stats` and `sdg.facts` in `src/data/demo.ts`). Prices are labelled "planned". The learner Rafi and his results are a fictional demo persona.
+- No invented facts. Every statistic on the site links to its source (`stats` and `sdg.facts` in `src/data/demo.ts`). The learner Rafi and his results are a fictional demo persona.
