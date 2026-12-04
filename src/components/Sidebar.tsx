@@ -19,8 +19,14 @@ export function Sidebar({ title, plan, completed, currentId, onSelect }: Props) 
   // On desktop the sidebar scrolls on its own: keep the current lesson in view.
   useEffect(() => {
     if (!window.matchMedia('(min-width: 1024px)').matches) return
-    const el = navRef.current?.querySelector('[aria-current="step"]')
-    const t = window.setTimeout(() => el?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }), 260)
+    const t = window.setTimeout(() => {
+      const box = navRef.current?.parentElement
+      const el = navRef.current?.querySelector('[aria-current="step"]')
+      if (!box || !el) return
+      // Scroll only the sidebar box, never the page.
+      const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3
+      box.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+    }, 260)
     return () => window.clearTimeout(t)
   }, [currentId, plan.length, reduce])
   const weeks = [...new Set(plan.map((l) => l.week))]
